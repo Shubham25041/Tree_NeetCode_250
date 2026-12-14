@@ -1,0 +1,32 @@
+// Approach 1 :-
+// Completely wrong don't know What I am trying to do here
+
+class Solution {
+
+    private void traverse(TreeNode root, List<Integer> ans, List<Integer> temp){
+        if(root == null){
+            ans.add(new ArrayList(temp));
+            return;
+        }
+
+        // left 
+        traverse(root.left, ans, temp);
+        temp.add(root.val);
+        temp.remove(temp.size()-1);
+
+        // right
+        traverse(root.right, ans, temp);
+        temp.add(root.val);
+        temp.remove(temp.size()-1);
+    }
+
+    public List<Integer> inorderTraversal(TreeNode root) {
+        List<Integer> ans = new ArrayList<>();
+        List<Integer> temp = new ArrayList<>();
+
+        traverse(root, ans, temp);
+
+        return ans;
+        
+    }
+}

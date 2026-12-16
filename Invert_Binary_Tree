@@ -1,0 +1,21 @@
+// Approach 1:-
+// Solved on my own after help from GPT but unable to visualize the whole things till now.
+
+class Solution {
+    public TreeNode invertTree(TreeNode root) {
+
+        if(root == null) return null;
+
+        TreeNode temp1 = root.left;
+
+        root.left = root.right;
+
+        root.right = temp1;
+
+        invertTree(root.left);
+
+        invertTree(root.right);
+
+        return root;
+    }
+}

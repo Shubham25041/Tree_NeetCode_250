@@ -23,6 +23,9 @@ class Solution {
 
 // Approach 2 :- 
 // I was trying to return height/Diameter from a single function which was causing the issue.
+// As the return type of height is int. But we are not storing its result in diameterOfBinaryTree function.
+// It's is ok as we don't need to store the value everytime. Sometimes we can only call it also.
+
 
 class Solution {
     private int maxDiameter = 0;

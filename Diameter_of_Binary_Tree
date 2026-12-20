@@ -25,6 +25,8 @@ class Solution {
 // I was trying to return height/Diameter from a single function which was causing the issue.
 // As the return type of height is int. But we are not storing its result in diameterOfBinaryTree function.
 // It's is ok as we don't need to store the value everytime. Sometimes we can only call it also.
+// - TC: O(N) — We visit every node exactly once and perform constant work at each node.
+// - SC: O(H) — Due to the recursion call stack. O(N) for a skewed tree and O(log N) for a balanced tree.
 
 
 class Solution {

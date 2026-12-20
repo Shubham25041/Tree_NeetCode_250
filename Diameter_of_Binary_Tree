@@ -1,0 +1,51 @@
+// Approach 1 :-
+// Completly wrong two leaf nodes are returning two different Diameter. But the thing is for leaf node Diameter is 0.
+// Refer notes for better understanding. 
+
+class Solution {
+
+    private static int maxDiameter = 0;
+
+    public int diameterOfBinaryTree(TreeNode root) {
+        if(root == null) return 0;
+
+        int left = diameterOfBinaryTree(root.left);
+        int right = diameterOfBinaryTree(root.right);
+
+        int height = left + right;
+
+        maxDiameter = 1 + Math.max(maxDiameter, height);
+
+        // return maxDiameter + 1; // 2
+        return maxDiameter;
+    }
+}
+
+// Approach 2 :- 
+// I was trying to return height/Diameter from a single function which was causing the issue.
+
+class Solution {
+    private int maxDiameter = 0;
+
+    private int height(TreeNode root){
+        if(root == null) return 0;
+
+        int left = height(root.left);
+        int right = height(root.right);
+
+        // Calculate and store maxDiameter
+        maxDiameter = Math.max(maxDiameter, left+right);
+
+        // Return height to the parent
+        return 1 + Math.max(left,right);
+    }
+
+    public int diameterOfBinaryTree(TreeNode root) {
+        maxDiameter = 0;
+
+        height(root);
+
+        return maxDiameter;
+    }
+}
+

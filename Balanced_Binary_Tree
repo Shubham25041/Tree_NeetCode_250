@@ -1,0 +1,68 @@
+// Approach 1:-
+// balanced is declared twice. The height() method updates the
+// instance variable, but isBalanced() returns the local variable.
+// This is known as variable shadowing.
+
+class Solution {
+
+    public static boolean balanced = true;
+
+    public int height(TreeNode root){
+        if(root == null) return 0;
+
+        int left = height(root.left);
+        int right = height(root.right);
+
+        int height = Math.abs(left - right);
+
+        if(height > 1){
+            balanced = false;
+            return 0;
+        }
+
+        return 1 + Math.max(left, right);
+    }
+
+    public boolean isBalanced(TreeNode root) {
+        if(root == null) return true;
+
+        boolean balanced = true;
+
+        height(root);
+
+        return balanced;
+    }
+}
+
+// Approach 2:-
+
+class Solution {
+
+    public static boolean balanced = true;
+
+    public int height(TreeNode root){
+        if(root == null) return 0;
+
+        int left = height(root.left);
+        int right = height(root.right);
+
+        int height = Math.abs(left - right);
+
+        if(height > 1){
+            balanced = false;
+            return 0;
+        }
+
+        return 1 + Math.max(left, right);
+    }
+
+    public boolean isBalanced(TreeNode root) {
+        if(root == null) return true;
+
+        balanced = true;
+
+        height(root);
+
+        return balanced;
+    }
+}

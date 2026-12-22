@@ -1,0 +1,23 @@
+// Approach 1 :-
+
+public class Solution {
+
+    public TreeNode mirrorBinaryTree(TreeNode root) {
+        if(root == null) return root;
+
+        // Current Node
+        TreeNode temp = root.left;
+        root.left = root.right;
+        root.right = temp;
+
+
+        // left subtree
+        mirrorBinaryTree(root.left);
+
+        // right subtree
+        mirrorBinaryTree(root.right);
+
+        return root;
+    }
+
+}

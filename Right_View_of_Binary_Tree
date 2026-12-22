@@ -1,0 +1,73 @@
+// Approach 1 :-
+
+public class Solution {
+
+    private void traverse(TreeNode root, ArrayList<Long> ans, ArrayList<Boolean> level, int count){
+
+        if(root == null) return;
+
+        if(level.size() <= count){
+            ans.add(root.val);
+            level.add(true);
+        }
+       
+        // right
+        count++;
+        traverse(root.right, ans, level, count);
+        count--;
+
+        // left
+        count++;
+        traverse(root.left, ans, level, count);
+        count--;
+
+    }
+
+    public ArrayList<Long> rightViewBinaryTree(TreeNode root) {
+
+        ArrayList<Long> ans = new ArrayList<>();
+        ArrayList<Boolean> level = new ArrayList<>();
+
+        int count = 0;
+
+        traverse(root, ans, level, count);
+
+        return ans;
+
+    }
+
+}
+
+// Approach 2 :-
+// 2. Why does ans.size() == count always work?
+// -> When we encounter a new level, we add one element to ans.
+// After adding it, the size increases by one. Therefore, if we encounter another node at the same level, the condition becomes false.
+// 3. Why don't we need to decrement count?
+// This is related to Java pass-by-value and recursion stack frames.
+// Previously You are modifying the current method's local variable. Therefore, you need to restore its original value before exploring the other subtree.
+// Here, count + 1 calculates a new value without modifying count itself.
+// Every recursive call has its own local variables stored in its own stack frame.
+
+public class Solution {
+
+    private void traverse(TreeNode root, ArrayList<Long> ans, int count) {
+
+        if(root == null) return;
+
+        if(ans.size() == count) {
+            ans.add(root.val);
+        }
+
+        traverse(root.right, ans, count + 1);
+        traverse(root.left, ans, count + 1);
+    }
+
+    public ArrayList<Long> rightViewBinaryTree(TreeNode root) {
+
+        ArrayList<Long> ans = new ArrayList<>();
+
+        traverse(root, ans, 0);
+
+        return ans;
+    }
+}

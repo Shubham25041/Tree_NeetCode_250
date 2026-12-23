@@ -1,0 +1,21 @@
+// Approach 1 :-
+
+public static TreeNode buildTree(Scanner sc) {
+
+    int val = sc.nextInt();
+
+    // 1. Base case
+    if(val == -1) return null;
+
+    // 2. Create the current node
+    TreeNode root = new TreeNode(val);
+
+    // 3. Construct left subtree
+    root.left = buildTree(sc);
+
+    // 4. Construct right subtree
+    root.right = buildTree(sc);
+
+    // 5. Return the constructed node
+    return root;
+}

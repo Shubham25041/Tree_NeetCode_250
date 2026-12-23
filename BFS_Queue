@@ -1,0 +1,229 @@
+// Approach 1 :-
+
+// There are two common ways to construct a binary tree from user input. 
+// 1. Preorder input -> Recursion
+// 2. Level-order input -> Queue
+// In level-order input -1 represent the null child.
+
+// For BFS implementation we will use Queue<TreeNode> queue = new ArrayDeque<>();
+// offer() - insert, poll() - remove and return front element, 
+// peek() - access front element without removing it, isEmpty() - check whether queue is isEmpty	   
+// Why Queue<TreeNode> instead of Queue<Integer>?
+// Suppose we remove an element from the Queue using Queue<Integer>. We only have value of 
+// that node. How we will access its children.
+
+// If we insert the right child before the left child, we still perform level-order traversal, but every level is traversed from right to left.
+
+import java.util.*;
+
+// Java allows only one public top-level class per source file.
+class TreeNode{
+    private int val;
+    TreeNode left;
+    TreeNode right;
+    
+    // Creating a node only without assigning immediate child of it
+    TreeNode(int val){
+        this.val = val;
+    }
+    
+    TreeNode(int val, TreeNode left, TreeNode right){
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+}
+
+public class Main
+{
+	public static void main(String[] args) {
+	    
+	    // 1. 
+	   // TreeNode root = new TreeNode(1);
+	    
+	   // root.left = new TreeNode(2);
+	   // root.right = new TreeNode(3);
+	    
+	   // root.left.left = new TreeNode(4);
+	   // root.left.right = new TreeNode(5);
+	    
+	   // root.right.left = new TreeNode(6);
+	   // root.right.right = new TreeNode(7);
+	   
+	   if(root == null) return;
+	   
+	   Queue<TreeNode> queue = new ArrayDeque<>();
+	   
+	   queue.offer(new TreeNode(1));
+	   
+	   while(!queue.isEmpty()){
+	       TreeNode front = queue.poll();
+	       System.out.println(front);
+	       if(front.left != null){
+	           queue.offer(front.left);
+	       }
+	       if(front.right != null){
+	           queue.offer(front.right);
+	       }
+	   }
+
+	}
+}
+
+
+// Approach 2 :-
+
+import java.util.*;
+
+// Java allows only one public top-level class per source file.
+class TreeNode{
+    public int val;
+    TreeNode left;
+    TreeNode right;
+    
+    // Creating a node only without assigning immediate child of it
+    TreeNode(int val){
+        this.val = val;
+    }
+    
+    TreeNode(int val, TreeNode left, TreeNode right){
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+}
+
+public class Main
+{
+	public static void main(String[] args) {
+	    
+	   TreeNode root = new TreeNode(10);
+	   
+	   root.left = new TreeNode(20);
+	   root.right = new TreeNode(30);
+	   
+	   root.left.right = new TreeNode(40);
+	   
+	   root.right.right = new TreeNode(50);
+	   
+	   root.left.right.left = new TreeNode(60);
+	   
+
+	   Queue<TreeNode> queue = new ArrayDeque<>();
+	   
+	   queue.offer(root);
+	   
+	   while(!queue.isEmpty()){
+	       TreeNode front = queue.poll();
+	       System.out.println(front.val);
+	       if(front.left != null){
+	           queue.offer(front.left);
+	       }
+	       if(front.right != null){
+	           queue.offer(front.right);
+	       }
+	   }
+	    
+	}
+}
+
+// Approach 3 :-
+
+import java.util.*;
+
+class TreeNode {
+
+    private int val;
+    TreeNode left;
+    TreeNode right;
+
+    TreeNode(int val) {
+        this.val = val;
+    }
+
+    TreeNode(int val, TreeNode left, TreeNode right) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+
+    public int getVal() {
+        return val;
+    }
+}
+
+public class Solution {
+
+    public static TreeNode buildTree(Scanner sc) {
+
+        int rootVal = sc.nextInt();
+
+        if(rootVal == -1) return null;
+
+        TreeNode root = new TreeNode(rootVal);
+
+        Queue<TreeNode> queue = new ArrayDeque<>();
+
+        queue.offer(root);
+
+        while(!queue.isEmpty()) {
+
+            TreeNode front = queue.poll();
+
+            // Construct left child
+            int leftVal = sc.nextInt();
+
+            if(leftVal != -1) {
+                front.left = new TreeNode(leftVal);
+                queue.offer(front.left);
+            }
+
+            // Construct right child
+            int rightVal = sc.nextInt();
+
+            if(rightVal != -1) {
+                front.right = new TreeNode(rightVal);
+                queue.offer(front.right);
+            }
+        }
+
+        return root;
+    }
+
+    public static void bfs(TreeNode root) {
+
+        if(root == null) return;
+
+        Queue<TreeNode> queue = new ArrayDeque<>();
+
+        queue.offer(root);
+
+        while(!queue.isEmpty()) {
+
+            TreeNode front = queue.poll();
+
+            System.out.print(front.getVal() + " ");
+
+            if(front.left != null) {
+                queue.offer(front.left);
+            }
+
+            if(front.right != null) {
+                queue.offer(front.right);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        TreeNode root = buildTree(sc);
+
+        bfs(root);
+
+        sc.close();
+    }
+}
+
+

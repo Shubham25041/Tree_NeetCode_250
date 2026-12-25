@@ -1,0 +1,136 @@
+// Approach 1 :-
+// Problems 1. 
+// Queue<Long> q = new ArrayDeque<>(); -> Defined it like this 
+// traverse(TreeNode root, Queue<Long> q) -> Its function call is defined like this as we are trying to do q.pollLast() i.e. trying to remove the last elemet, but it's Queue here
+// to perform that thing we need DeQue. i.e. Deque<Long> q = new ArrayDeque<>();
+// Problem 2. 
+// In Java ! works only on boolean values but here we are trying use it on Integer; if(!mp.get(currNode.val))
+// mp.containsKey(key), mp.containsValue(value) return boolean
+
+// Wrong Code intially -> Then got in mind that have to think about level along with the value of node -> -1 for left, +1 for right -> We need something to store those value -> 
+// ArrayList -> Wrong as we need to access value as well as its current length -> HashMap -> Wrote the code found above two problem -> changed many thing then during dry run 
+// found that count and way of adding element to map is wrong -> Most important thing using BFS as well as DFS in same question. 
+
+public class Solution {
+
+    public int count = 0;
+
+
+    public void traverse(TreeNode root, Deque<Long> q, HashMap<Long, Integer> mp, ArrayList<Long> ans){
+        if(root == null) return;
+
+        // Adding element to queue
+        q.offer(root.val);
+
+        // Current Node
+        TreeNode currNode = root;
+
+        while(!q.isEmpty()){
+            // left 
+            if(!mp.containsValue(count-1)){
+                mp.put(currNode.val, count-1);
+            }
+            traverse(root.left, q, mp, ans);
+
+            // right
+            if(!mp.containsValue(count+1)){
+                mp.put(currNode.val, count+1);
+            }
+            traverse(root.right, q, mp, ans);
+
+            // Add Curr to ans
+            if(mp.containsKey(currNode.val)){
+                ans.add(currNode.val);
+            }
+
+            // remove last Element form Queue
+            q.pollLast();
+        }
+
+        return;
+
+    }
+
+    public ArrayList<Long> topViewBinaryTree(TreeNode root) {
+        
+        ArrayList<Long> ans = new ArrayList<>();
+
+        Deque<Long> q = new ArrayDeque<>();
+
+        HashMap<Long, Integer> mp = new HashMap<>();
+        mp.put(root.val, count);        
+
+        traverse(root, q, mp, ans);
+
+        return ans;
+        
+    }
+
+}
+
+// Approach 2 :- 
+// After multiple failed attempts got the answer directly from GPT
+
+import java.util.*;
+
+public class Solution {
+
+    private static class Pair {
+        TreeNode node;
+        int hd;
+
+        Pair(TreeNode node, int hd) {
+            this.node = node;
+            this.hd = hd;
+        }
+    }
+
+    public ArrayList<Long> topViewBinaryTree(TreeNode root) {
+
+        ArrayList<Long> ans = new ArrayList<>();
+
+        if(root == null) return ans;
+
+        Queue<Pair> q = new ArrayDeque<>();
+
+        HashMap<Integer, Long> mp = new HashMap<>();
+
+        q.offer(new Pair(root, 0));
+
+        while(!q.isEmpty()) {
+
+            Pair front = q.poll();
+
+            TreeNode currNode = front.node;
+            int hd = front.hd;
+
+            // Record the first node at each horizontal distance
+            if(!mp.containsKey(hd)) {
+                mp.put(hd, currNode.val);
+            }
+
+            // Left child
+            if(currNode.left != null) {
+                q.offer(new Pair(currNode.left, hd - 1));
+            }
+
+            // Right child
+            if(currNode.right != null) {
+                q.offer(new Pair(currNode.right, hd + 1));
+            }
+        }
+
+        // Sort horizontal distances
+        ArrayList<Integer> keys = new ArrayList<>(mp.keySet());
+
+        Collections.sort(keys);
+
+        // Collect nodes from leftmost to rightmost
+        for(int key : keys) {
+            ans.add(mp.get(key));
+        }
+
+        return ans;
+    }
+}
+

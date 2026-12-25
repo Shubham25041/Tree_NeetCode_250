@@ -1,0 +1,58 @@
+// Approch 1 :-
+// Before writing the return statement i.e. what countNodes will return I dry ran it and found the mistake immediatly 
+// When I was returning result form node 2. 
+// TC: O(N), because every node is visited exactly once.
+// SC: O(H), because the maximum number of active recursive
+// calls depends on the height of the tree.
+// Worst case (skewed tree): O(N)
+// Balanced tree: O(log N)
+
+import java.util.*;
+
+class TreeNode{
+    int val;
+    TreeNode left;
+    TreeNode right;
+    
+    TreeNode(int val){
+        this.val = val;
+    }
+    
+    TreeNode(int val, TreeNode left, TreeNode right){
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+}
+
+public class Main{
+    
+    public static int countNodes(TreeNode root) {
+    
+        // Base case
+        if(root == null) return 0;
+    
+        // Get information from left subtree
+        int left = countNodes(root.left);
+    
+        // Get information from right subtree
+        int right = countNodes(root.right);
+    
+        // Calculate and return the answer
+        return 1 + left + right;
+    }
+    
+    public static void main(String [] args){
+        TreeNode root = new TreeNode(1);
+        
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+        
+        root.left.left = new TreeNode(4);
+        root.left.right = new TreeNode(5);
+        
+        int totalNodes = countNodes(root);
+        
+        System.out.println(totalNodes);
+    }
+}

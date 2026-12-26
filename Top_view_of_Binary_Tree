@@ -134,3 +134,72 @@ public class Solution {
     }
 }
 
+
+// Approach 3:- (Using TreeMap)
+// Practice again to write the code properly. 
+// TreeMap stores the key in sorted order. So, we didn't need to sort the TreeMap before adding the elements to ArrayList.
+// Trade-off is Inserting and Searching in HashMap takes O(1) here it takes O(log n).
+
+public class Solution {
+
+    public class Pair{
+        TreeNode node;
+        int hd; // horizontal depth
+
+        Pair(TreeNode node){
+            this.node = node;
+        }
+
+        Pair(TreeNode node, int hd){
+            this.node = node;
+            this.hd = hd;
+        }
+    }
+
+    public ArrayList<Long> topViewBinaryTree(TreeNode root) {
+        
+        ArrayList<Long> ans = new ArrayList<>();
+
+        if(root == null) return ans;
+
+        Queue<Pair> q = new ArrayDeque<>();
+
+        TreeMap<Integer, Long> mp = new TreeMap<>();
+        
+        // Inserting a element in queue
+        q.offer(new Pair(root, 0));
+
+        while(!q.isEmpty()){
+            // removing the front element from Queue
+            Pair front = q.poll();
+
+            TreeNode currNode = front.node;
+            int hd = front.hd;
+
+            // Record the first node at each horizontal distance
+            if(!mp.containsKey(hd)){
+                mp.put(hd, currNode.val);
+            }
+
+            // Left child
+            if(currNode.left != null){
+                q.offer(new Pair(currNode.left, hd-1));
+            }
+
+            // Right child 
+            if(currNode.right != null){
+                q.offer(new Pair(currNode.right, hd+1));
+            }
+        }
+
+        ans.addAll(mp.values());
+
+        return ans;
+    }
+
+}
+
+
+// Approach 4:- HashMap + maxIdx/minIdx
+// Here maxIdx/minIdx approach works because there is continuity in the horizontal height
+

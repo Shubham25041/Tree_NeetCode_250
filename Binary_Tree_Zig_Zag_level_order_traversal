@@ -1,0 +1,127 @@
+// Approach 1:-
+// When parentLevel is even we added the element from right to left, odd we added the element from left to right. So, When next level comes
+// we want element from Left to right as leve 1 was right to left. But we have added the element Right to left. So, in queue we are getting Right element first instead of left. 
+// Another approach could be using Deque. But there is another approach which uses Queue only just reverses the List when parentLevel is even.
+
+class Solution {
+
+    class Pair{
+        TreeNode node;
+        int level;
+
+        Pair(TreeNode node, int level){
+            this.node = node;
+            this.level = level;
+        }
+    }
+
+    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+        
+        List<List<Integer>> ans = new ArrayList<>();
+
+        if(root == null) return ans;
+
+        Queue<Pair> q = new ArrayDeque<>();
+
+        q.offer(new Pair(root, 0));
+
+        while(!q.isEmpty()){
+            Pair front = q.poll();
+
+            TreeNode currNode = front.node;
+            int parentLevel = front.level;
+
+            if(ans.size() == parentLevel){
+               ans.add(new ArrayList<>());
+            }
+
+            ans.get(parentLevel).add(currNode.val);
+
+            if(parentLevel % 2 == 0){
+                // right
+                if(currNode.right != null)
+                q.offer(new Pair(currNode.right, parentLevel + 1));
+
+                // left 
+                if(currNode.left != null)
+                q.offer(new Pair(currNode.left, parentLevel + 1));
+            }
+            else{
+                // left 
+                if(currNode.left != null)
+                q.offer(new Pair(currNode.left, parentLevel + 1));
+
+                // right
+                if(currNode.right != null)
+                q.offer(new Pair(currNode.right, parentLevel + 1));
+            }
+        }
+
+        return ans;
+
+    }
+}
+
+
+// Approach 2:-
+// Using Queue just reverse the List when parentLevel is odd. 
+
+class Solution {
+
+    class Pair{
+        TreeNode node;
+        int level;
+
+        Pair(TreeNode node, int level){
+            this.node = node;
+            this.level = level;
+        }
+    }
+
+    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+        
+        List<List<Integer>> ans = new ArrayList<>();
+
+        if(root == null) return ans;
+
+        Queue<Pair> q = new ArrayDeque<>();
+
+        q.offer(new Pair(root, 0));
+
+        while(!q.isEmpty()){
+            Pair front = q.poll();
+
+            TreeNode currNode = front.node;
+            int parentLevel = front.level;
+
+            if(ans.size() == parentLevel){
+               ans.add(new ArrayList<>());
+            }
+
+            ans.get(parentLevel).add(currNode.val);
+            // Here I am reversing each element of that level
+            // if(parentLevel % 2 != 0){
+            //     Collections.reverse(ans.get(parentLevel));
+            // }
+
+            // left
+            if(currNode.left != null){
+                q.offer(new Pair(currNode.left, parentLevel + 1));
+            }
+
+            // right 
+            if(currNode.right != null){
+                q.offer(new Pair(currNode.right, parentLevel + 1));
+            }
+        }
+        
+        // Reversing after getting all the answer
+        for(int i=1; i<ans.size(); i+=2){
+            Collections.reverse(ans.get(i));
+        }
+
+        return ans;
+
+    }
+}
+

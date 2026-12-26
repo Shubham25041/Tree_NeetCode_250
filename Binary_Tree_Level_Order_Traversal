@@ -1,2 +1,54 @@
 // Approach 1:-
+// 1. Completly unaware of the logic to add nodes according to the level. 
+// 2. Wasn't handling the edge case when root == null;
 
+class Solution {
+
+    class Pair{
+        TreeNode node;
+        int level;
+
+        Pair(TreeNode node, int level){
+            this.node = node;
+            this.level = level;
+        }
+    }
+
+    public List<List<Integer>> levelOrder(TreeNode root) {
+        
+        List<List<Integer>> ans = new ArrayList<>();
+
+        if(root == null) return ans;
+
+        Queue<Pair> q = new ArrayDeque<>();
+
+        // Adding first element to Queue
+        q.offer(new Pair(root, 0));
+
+        while(!q.isEmpty()){
+            Pair front = q.poll();
+
+            TreeNode currNode = front.node;
+            int parentLevel = front.level;
+
+            if(ans.size() == parentLevel) {
+                ans.add(new ArrayList<>());
+            }
+
+            ans.get(parentLevel).add(currNode.val);
+
+            // left
+            if(currNode.left != null){
+                q.offer(new Pair(currNode.left, parentLevel + 1));
+            }
+
+            // right
+            if(currNode.right != null){
+                q.offer(new Pair(currNode.right, parentLevel + 1));
+            }
+        }
+
+        return ans;
+
+    }
+}

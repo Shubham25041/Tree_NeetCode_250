@@ -6,6 +6,12 @@
 // int currNode = node.val; int hD = node.hd; -----> TreeNode node = front.node; int currNode = node.val; int hD = front.hd;
 // 3. Incorrectly updating minHd and maxHd
 // You are inserting the child with hD - 1 but updating the minimum using the parent's HD.
+// Q. If we are storing Node and it's horizontalDistance in Map. Why we need Pair for Queue.
+// 1. In HashMap we are not storing every node's horizontal distance. We are storing one visible node for each horizontal distance. HashMap is maintaining the answer.
+// Q. What happen if we use Queue<Integer> ?
+// A. We store the node value. Now I only have the node value. I can't check for its left or right child.
+// B. We store the horizontal distance. We don't know which node we are processing or what its children are. 
+// Pair solves both the problem by keeping the required information together. 
 
 import java.util.*;
 

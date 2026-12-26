@@ -1,0 +1,94 @@
+// Approach 1 :-
+// Mistakes -->
+// 1. Incorrect data type while removing from the queue
+// TreeNode node = q.poll(); ----> Pair front = q.poll();
+// 2. Incorrectly accessing the node and horizontal distance
+// int currNode = node.val; int hD = node.hd; -----> TreeNode node = front.node; int currNode = node.val; int hD = front.hd;
+// 3. Incorrectly updating minHd and maxHd
+// You are inserting the child with hD - 1 but updating the minimum using the parent's HD.
+
+import java.util.*;
+
+public class Main
+{
+    
+    static class TreeNode{
+        int val;
+        TreeNode left;
+        TreeNode right;
+        
+        TreeNode(int val){
+            this.val = val;
+        }
+        
+        TreeNode(int val, TreeNode left, TreeNode right){
+            this.val = val;
+            this.right = right;
+            this.left = left;
+        }
+    }
+    
+    static class Pair{
+        TreeNode node;
+        int hd;
+        
+        Pair(TreeNode node, int hd){
+            this.node = node;
+            this.hd = hd;
+        }
+    }
+    
+	public static void main(String[] args) {
+	    
+	    TreeNode root = new TreeNode(1);
+	    
+	    root.left = new TreeNode(2);
+	    root.right = new TreeNode(3);
+	    
+	    root.left.left = new TreeNode(4);
+	    root.left.right = new TreeNode(5);
+	    
+	    
+	    ArrayList<Integer> ans = new ArrayList<>();
+	    Queue<Pair> q = new ArrayDeque<>();
+	    HashMap<Integer, Integer> mp = new HashMap<>();
+	    int maxHd = Integer.MIN_VALUE;
+	    int minHd = Integer.MAX_VALUE;
+	    
+	    // Inserting a element in Queue
+	    q.offer(new Pair(root, 0));
+	    
+	    
+	    while(!q.isEmpty()){
+	        // remove front element from Queue
+	        Pair front = q.poll();
+	        
+	        TreeNode currNode = front.node;
+	        int hD = front.hd;
+	        
+	        // Entering it's val in HashMap
+	        mp.put(hD, currNode.val);
+	        
+	        // checking for left Child 
+	        if(currNode.left != null){
+	            q.offer(new Pair(currNode.left, hD-1));
+	            minHd = Math.min(minHd, hD-1);
+	        }
+	        
+	        // checking for Right Child 
+	        if(currNode.right != null){
+	            q.offer(new Pair(currNode.right, hD+1));
+	            maxHd = Math.max(maxHd, hD+1);
+	        }
+	    }
+	    
+	    for(int i=minHd; i<= maxHd; i++){
+	        ans.add(mp.get(i));
+	    }
+	    
+	    for(int i=0; i<ans.size(); i++){
+	        System.out.println(ans.get(i));
+	    }
+	    
+	}
+}

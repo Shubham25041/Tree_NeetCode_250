@@ -1,0 +1,45 @@
+// Approach 1:-
+// Same mistake that I have been doing throught the Recurssion. Ignoring the result returned by a recurssive call
+// It always returns null as I am not storing/return anything returned by recurssive calls
+
+class Solution {
+    public TreeNode searchBST(TreeNode root, int val) {
+        if(root == null) return null;
+
+        if(root.val < val){
+            searchBST(root.right, val);
+        }
+        else if(root.val > val){
+            searchBST(root.left, val);
+        }
+        else{
+            return root;
+        }
+
+        return null;
+    }
+}
+
+
+// Approach 2:-
+// Statement	Behaviour
+// searchBST(root.left, val);	   -->    Executes the function and discards its result.
+// TreeNode result = searchBST(root.left, val);    -->  	Executes the function and stores its result.
+// return searchBST(root.left, val);	  -->    Executes the function and propagates its result to the caller. (Important one)
+
+class Solution {
+    public TreeNode searchBST(TreeNode root, int val) {
+        if(root == null) return null;
+
+        if(root.val < val){
+            return searchBST(root.right, val);
+        }
+        else if(root.val > val){
+            return searchBST(root.left, val);
+        }
+        else{
+            return root;
+        }
+
+    }
+}

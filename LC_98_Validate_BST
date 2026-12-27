@@ -1,0 +1,99 @@
+// Approach 1:-
+// Same Null Pointer Exception
+
+class Solution {
+    public boolean isValidBST(TreeNode root) {
+        if(root == null) return true;
+
+        if(root.left.val == null || root.right.val == null) return;
+
+        if(root.right.val < root.val){
+            return false;
+        }
+        if(root.left.val > root.val){
+            return false;
+        }
+
+        // left
+        isValidBST(root.left);
+
+        // right
+        isValidBST(root.right);
+
+        return true;
+    }
+}
+
+
+// Approach 2:-
+// After tackling the null Pointer still left what do with the result of recurssive call
+
+class Solution {
+    public boolean isValidBST(TreeNode root) {
+        if(root == null) return true;
+
+
+        if(root.right != null && root.right.val < root.val){
+            return false;
+        }
+        if(root.left != null && root.left.val > root.val){
+            return false;
+        }
+
+        // left
+        isValidBST(root.left);
+
+        // right
+        isValidBST(root.right);
+
+        return true;
+    }
+}
+
+// Approach 3:-
+// Again wrong 
+
+class Solution {
+
+    public boolean Validate(TreeNode root, int rootValue){
+        if(root == null) return true;
+
+        if(root.right != null && root.right.val <= root.val && root.right.val <= rootValue){
+            return false;
+        }
+        if(root.left != null && root.left.val >= root.val && root.left.val >= rootValue){
+            return false;
+        }
+
+        return isValidBST(root.left) && isValidBST(root.right);
+    }
+
+    public boolean isValidBST(TreeNode root) {
+
+        return Validate(root, root.val);
+    
+    }
+}
+
+// Approach 4 :-
+// When we go to left child update the max, When we go to right child update the min
+
+class Solution {
+
+    public boolean validate(TreeNode root, long min, long max) {
+
+        if(root == null) return true;
+
+        if(root.val <= min || root.val >= max){
+            return false;
+        }
+
+        return validate(root.left, min, root.val)
+            && validate(root.right, root.val, max);
+    }
+
+    public boolean isValidBST(TreeNode root) {
+
+        return validate(root, Long.MIN_VALUE, Long.MAX_VALUE);
+    }
+}

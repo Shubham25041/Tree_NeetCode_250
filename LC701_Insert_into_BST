@@ -1,0 +1,48 @@
+// Approach 1:-
+// Same mistake don't know how to handle result retuned by recursive call.
+// Here when base case is creating a new node. I am not storing it any where that node is getting discarded. I am again performing a null check then creating a new node. 
+
+class Solution {
+    public TreeNode insertIntoBST(TreeNode root, int val) {
+        if(root == null){
+            return new TreeNode(val);
+        }
+
+        if(root.val < val){
+            insertIntoBST(root.right, val);
+            if(root.right == null){
+                root.right = new TreeNode(val);
+            }
+        }
+        else{
+            insertIntoBST(root.left, val);
+            if(root.left == null){
+                root.left = new TreeNode(val);
+            }
+        }
+
+        return root;
+    }
+}
+
+// Approach 2 :-
+// Store the result of recurssive call in a node
+
+class Solution {
+
+    public TreeNode insertIntoBST(TreeNode root, int val) {
+
+        if(root == null){
+            return new TreeNode(val);
+        }
+
+        if(root.val < val){
+            root.right = insertIntoBST(root.right, val);
+        }
+        else{
+            root.left = insertIntoBST(root.left, val);
+        }
+
+        return root;
+    }
+}

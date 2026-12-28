@@ -1,0 +1,44 @@
+// Approach 1:-
+// Couldn't think of a approch. So, got the suggestion that. Should think how BST works. In BST we check which side we can
+// find the element. But here we have two value. So, the thing can be both are less than root. So, we go to left side.
+// Both are greater than root. So, we go to right side. If it's in between that we go the result.
+// 7. What does each recursive call return?
+// 8. How will we propagate that returned result to the original caller?
+// Storing the recurssion result but never using it. 
+
+class Solution {
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        if(root == null) return null;
+
+        if(p.val < root.val && q.val < root.val){
+            TreeNode left = lowestCommonAncestor(root.left, p, q);
+        }
+        else if(p.val > root.val && q.val > root.val){
+            TreeNode right = lowestCommonAncestor(root.right, p, q);class Solution {
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        if(root == null) return null;
+
+        if(p.val < root.val && q.val < root.val){
+            return lowestCommonAncestor(root.left, p, q);
+        }
+        else if(p.val > root.val && q.val > root.val){
+            return lowestCommonAncestor(root.right, p, q);
+        }
+        else{
+            return root;
+        }
+
+    }
+}
+        }
+        else{
+            return root;
+        }
+
+        return null;
+    }
+}
+
+
+// Approach 2:-
+

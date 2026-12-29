@@ -1,0 +1,10 @@
+// Approach 1 :-
+
+
+// Approach 2 :-
+
+
+// Approach 3 :-
+// Static variables belong to the class, not individual objects. Therefore, across multiple test cases, 
+// they retain their previous values instead of being initialized again, as long as the same class remains loaded. 
+// To avoid incorrect results, explicitly reset static variables before processing each test case.
